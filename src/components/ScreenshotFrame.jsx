@@ -1,21 +1,29 @@
 import { ImagePlus, Play, Square } from 'lucide-react'
 import { useState } from 'react'
 
-export function ScreenshotFrame({ image }) {
-  const [failed, setFailed] = useState(false)
+export function ScreenshotFrame({ image, onExpand }) {
+  const [failedSrc, setFailedSrc] = useState(null)
   const [playing, setPlaying] = useState(false)
+  const failed = failedSrc === image.src
+  const picture = (
+    <img
+      key={image.src}
+      src={image.animated && !playing ? image.poster : image.src}
+      alt={image.alt}
+      onError={() => setFailedSrc(image.src)}
+    />
+  )
+  const expandLabel = `Ampliar: ${image.alt}`
 
   return (
     <div className={`screenshot-frame screenshot-frame--${image.position ?? 'center'}`}>
-      {!failed && (
-        <a className="screenshot-link" href={image.src} target="_blank" rel="noreferrer" aria-label={`Ampliar: ${image.alt}`}>
-          <img
-            src={image.animated && !playing ? image.poster : image.src}
-            alt={image.alt}
-            onError={() => setFailed(true)}
-          />
-        </a>
-      )}
+      {!failed && (onExpand ? (
+        <button className="screenshot-link screenshot-expand" type="button" onClick={onExpand} aria-label={expandLabel} aria-haspopup="dialog">
+          {picture}
+        </button>
+      ) : (
+        <a className="screenshot-link" href={image.src} target="_blank" rel="noreferrer" aria-label={expandLabel}>{picture}</a>
+      ))}
       {failed && (
         <div className="screenshot-placeholder">
           <span className="screenshot-placeholder__icon"><ImagePlus size={24} strokeWidth={1.7} /></span>

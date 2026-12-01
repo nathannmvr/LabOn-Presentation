@@ -83,7 +83,7 @@ function App() {
       <section className="stage" aria-live="polite">
         <div className="slide-track" style={{ transform: `translateX(-${current * 100}%)` }}>
           {pages.map((page, index) => (
-            <div className="slide-page" key={page.id} aria-hidden={index !== current}>{page.node}</div>
+            <div className="slide-page" key={`${report.id}:${page.id}`} aria-hidden={index !== current} inert={index !== current}>{page.node}</div>
           ))}
         </div>
       </section>

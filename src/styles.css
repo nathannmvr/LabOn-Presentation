@@ -51,3 +51,127 @@
     .cover-stat strong { font-size: clamp(36px, min(10vw, var(--metric-size)), 132px); }
   }
 }
+
+.slide--gallery {
+  grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr);
+  gap: 3vw;
+}
+
+.slide--gallery .slide-copy h2 {
+  font-size: clamp(35px, 3.6vw, 60px);
+}
+
+.screenshot-expand {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #fff;
+}
+
+.screenshot-gallery .screenshot-frame img {
+  height: min(53vh, 520px);
+}
+
+.screenshot-gallery__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+}
+
+.screenshot-gallery__choices button {
+  padding: 8px 0 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screenshot-gallery__choices button:hover,
+.screenshot-gallery__choices button[aria-pressed="true"] {
+  color: var(--green);
+  border-bottom-color: currentColor;
+}
+
+.screenshot-gallery :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.screenshot-expand:focus-visible {
+  outline-offset: -4px;
+}
+
+.screenshot-dialog {
+  width: min(96vw, 1600px);
+  max-width: none;
+  max-height: 95dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper, #f8f8f8);
+  color: var(--ink);
+}
+
+.screenshot-dialog::backdrop {
+  background: rgb(24 39 39 / 78%);
+}
+
+.screenshot-dialog__layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: min(92dvh, 960px);
+}
+
+.screenshot-dialog__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px clamp(10px, 2vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+
+.screenshot-dialog__header h3 {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 26px);
+}
+
+.screenshot-dialog__header nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.screenshot-dialog__header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.screenshot-dialog__header button:hover {
+  color: var(--green);
+  background: #edf4ef;
+}
+
+.screenshot-dialog__layout > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .screenshot-gallery .screenshot-frame img {
+    height: 220px;
+  }
+}

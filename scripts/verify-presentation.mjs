@@ -13,6 +13,7 @@ await mkdir(output, { recursive: true })
 const failures = []
 const latest = reports.at(-1)
 const screenshotReport = reports.findLast(report => report.slides.some(slide => slide.image || slide.images?.length))
+const gallerySlides = latest.slides.flatMap((slide, index) => slide.gallery ? [{ images: slide.gallery, slide: index + 1 }] : [])
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
@@ -89,6 +90,46 @@ try {
       const response = await page.request.get(new URL(document, baseURL).href)
       assert.equal(response.status(), 200)
       assert.ok((await response.text()).startsWith('# '), `Missing evidence document: ${document}`)
+    }
+    for (const { images, slide } of gallerySlides) {
+      await page.goto(`${baseURL}/?week=${latest.id}&slide=${slide}`)
+      const active = page.locator('.slide-page[aria-hidden="false"]')
+      if (viewport.width > 640 && slide === gallerySlides[0].slide) {
+        await page.getByRole('button', { name: 'Alternar tela cheia' }).click()
+        await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true)
+      }
+      const url = page.url()
+      const tabs = active.getByRole('group', { name: 'Capturas deste slide' })
+      await tabs.getByRole('button', { name: images.at(-1).label, exact: true }).click()
+      const opener = active.getByRole('button', { name: /^Ampliar:/ })
+      await expect(opener.locator('img')).toHaveAttribute('src', images.at(-1).src)
+      await opener.focus()
+      await page.keyboard.press('Enter')
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+      await expect(dialog).toHaveAccessibleName(images.at(-1).label)
+      for (const image of images) {
+        await page.keyboard.press('ArrowRight')
+        await expect(dialog).toHaveAccessibleName(image.label)
+        await expect(dialog.locator('img')).toHaveAttribute('src', image.src)
+        await expect.poll(() => dialog.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
+        await expect(page).toHaveURL(url)
+      }
+      await dialog.getByRole('button', { name: 'Captura anterior' }).click()
+      await expect(dialog).toHaveAccessibleName(images.at(-2).label)
+      await dialog.getByRole('button', { name: 'Próxima captura' }).click()
+      await expect(dialog).toHaveAccessibleName(images.at(-1).label)
+      await page.keyboard.press('Escape')
+      await expect(dialog).not.toBeVisible()
+      await expect(opener).toBeFocused()
+      await expect(page).toHaveURL(url)
+      await expect(tabs.getByRole('button', { name: images.at(-1).label, exact: true })).toHaveAttribute('aria-pressed', 'true')
+    }
+    if (gallerySlides.length) {
+      const response = await page.request.get(`${baseURL}/screenshots/${latest.id}/capturas.json`)
+      assert.ok(response.ok())
+      const manifest = await response.json()
+      assert.equal(manifest.capturas.length, gallerySlides.flatMap(({ images }) => images).length)
     }
     const animatedIndexes = latest.slides.flatMap((slide, index) => slide.image?.animated ? [index] : [])
     for (const animatedIndex of animatedIndexes) {

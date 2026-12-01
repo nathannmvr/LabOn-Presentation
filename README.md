@@ -1,5 +1,19 @@
 # LabOn Presentation
 
+## Entrega de 18/11 a 01/12/2026
+
+A edição abre por padrão ou em `?week=2026-12-01`. São sete slides com
+14 capturas do LabOn e do GitHub. Clique em um print para ampliar no próprio
+slide. Na ampliação, use as setas para alternar as capturas e Esc para fechar.
+
+As telas do LabOn usam dados sintéticos e API simulada em uma build local da
+tag 2.9.0. As capturas de releases, CI e issues são de páginas públicas. A
+[procedência das evidências](public/screenshots/2026-12-01/README.md) indica as
+fontes e o que cada tipo de captura comprova.
+
+Para reproduzir as capturas, sirva a build de produção do frontend da tag 2.9.0
+em `127.0.0.1:4173` e rode `node scripts/capture-2026-12-01.mjs`.
+
 ## Entrega de 05/11 a 11/11/2026
 
 A décima entrega abre por padrão ou em `?week=2026-11-11`. Foi preparada em

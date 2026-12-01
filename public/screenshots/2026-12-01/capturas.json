@@ -1,0 +1,91 @@
+{
+  "periodo": "18/11 - 01/12/2026",
+  "interface": "lab-solos tag 2.9.0 (f3a43fea63020cad5b1a272a6430bde46fca7d37), build local com API e dados sintéticos",
+  "github": "Páginas públicas, consultadas sem autenticação",
+  "capturas": [
+    {
+      "arquivo": "github-aceites.png",
+      "assunto": "Issues abertas da Unidade 2",
+      "pagina": "https://github.com/ifpebj-ti/lab-solos/issues?q=is%3Aissue+is%3Aopen+%22Unidade+2%22+in%3Atitle",
+      "sha256": "fdc99be9e8f5cec7aee902133e07e0108cc5457f175a9ab6a05577b486065cc0"
+    },
+    {
+      "arquivo": "github-ci.png",
+      "assunto": "Execução de CI da Unidade 2 concluída com sucesso",
+      "pagina": "https://github.com/ifpebj-ti/lab-solos/actions/runs/46605575056",
+      "sha256": "c23b2b34c97e29c2f6945c19de49266049e66393dabca0a7b2d63c62221c745b"
+    },
+    {
+      "arquivo": "github-cobertura.png",
+      "assunto": "Métricas de cobertura registradas na PR #530",
+      "pagina": "https://github.com/ifpebj-ti/lab-solos/pull/530",
+      "sha256": "b2a18ac8c1398219b983aad3e7b733d50b2939ecf5e957bff2cc67c12a2b11b0"
+    },
+    {
+      "arquivo": "github-release-2.8.0.png",
+      "assunto": "Publicação da release 2.8.0",
+      "pagina": "https://github.com/ifpebj-ti/lab-solos/releases/tag/2.8.0",
+      "sha256": "a5d4691a9bf715e92e07af7d83ea4516d5b8e5aff33770829a4e6ec74d594a0c"
+    },
+    {
+      "arquivo": "github-release-2.8.1.png",
+      "assunto": "Publicação da release 2.8.1",
+      "pagina": "https://github.com/ifpebj-ti/lab-solos/releases/tag/2.8.1",
+      "sha256": "8fa5e0e011bf1d83c547393f214abea2e9c7f025dffa69946ecd907be8a52820"
+    },
+    {
+      "arquivo": "github-release-2.9.0.png",
+      "assunto": "Publicação da release 2.9.0",
+      "pagina": "https://github.com/ifpebj-ti/lab-solos/releases/tag/2.9.0",
+      "sha256": "1dba6cfec7ec8900f5562777a1ec42596c00aab2a025a7915f67fb6977e661ee"
+    },
+    {
+      "arquivo": "labon-alertas.png",
+      "assunto": "Painel de alertas de estoque e validade",
+      "pagina": "http://127.0.0.1:4173/admin/follow-up",
+      "sha256": "a27f6e6045018fd17473bfd0a48a747b5783b90e7f9e9412100f6419f2d07952"
+    },
+    {
+      "arquivo": "labon-auditoria.png",
+      "assunto": "Evento de exemplo na tela de auditoria",
+      "pagina": "http://127.0.0.1:4173/admin/auditoria",
+      "sha256": "55b13ce22614c22f09cdfd9234f15dacfc184f9f63b3621465270e4823dc018c"
+    },
+    {
+      "arquivo": "labon-calendario.png",
+      "assunto": "Calendário com seleção de mês e ano",
+      "pagina": "http://127.0.0.1:4173/admin/insert",
+      "sha256": "2e81c3b12c1247f66ac94baa33609535e5f70dbefae2b58b207b711247c36c2b"
+    },
+    {
+      "arquivo": "labon-catalogo.png",
+      "assunto": "Catálogo com capacidade, unidade e indicador de alerta",
+      "pagina": "http://127.0.0.1:4173/admin/search-material",
+      "sha256": "e6ae5b590959f9b7e95dd32ac193606e30ad9d27feadd3036cd9961637d32bae"
+    },
+    {
+      "arquivo": "labon-notificacoes.png",
+      "assunto": "Aviso de validade na caixa do destinatário",
+      "pagina": "http://127.0.0.1:4173/admin/auditoria",
+      "sha256": "d1f2d139b821e57d9f663f534253b932e6f8474758633851e8ecef71939e5daa"
+    },
+    {
+      "arquivo": "labon-quimicos.png",
+      "assunto": "Cadastro de químicos e data no formato brasileiro",
+      "pagina": "http://127.0.0.1:4173/admin/insert",
+      "sha256": "1d21478d79c8100b653c8582f9dfe553cbc3237cb19ceadb16d8143af0618013"
+    },
+    {
+      "arquivo": "labon-validade.png",
+      "assunto": "Confirmação de validade vencida",
+      "pagina": "http://127.0.0.1:4173/admin/insert",
+      "sha256": "d4be21fbe4a773213ed9dae45b793b3f6b9f5a8e86b716efa3403e0e5273080b"
+    },
+    {
+      "arquivo": "labon-vidrarias.png",
+      "assunto": "Cadastro de vidrarias com categoria e capacidade",
+      "pagina": "http://127.0.0.1:4173/admin/insert",
+      "sha256": "1186e61baa8fce63c0ef04cded297bce4b8cecbf179be5a5b88a5312743e61f9"
+    }
+  ]
+}

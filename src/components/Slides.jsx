@@ -1,5 +1,6 @@
 import { ArrowRight, Check, ExternalLink, GitBranch } from 'lucide-react'
 import { ScreenshotFrame } from './ScreenshotFrame.jsx'
+import { ScreenshotGallery } from './ScreenshotGallery.jsx'
 import { BusinessTable, FlowDiagram } from './BusinessVisuals.jsx'
 
 function EvidencePanel({ evidence }) {
@@ -57,7 +58,7 @@ export function CoverSlide({ report }) {
 export function DetailSlide({ slide }) {
   const Icon = slide.icon
   return (
-    <article className={`slide slide--detail accent-${slide.accent}${slide.flow || slide.table ? ' slide--business' : ''}`}>
+    <article className={`slide slide--detail accent-${slide.accent}${slide.flow || slide.table ? ' slide--business' : ''}${slide.gallery ? ' slide--gallery' : ''}`}>
       <div className="slide-copy">
         <div className="slide-kicker">
           <span className="slide-index">{slide.index}</span>
@@ -88,7 +89,7 @@ export function DetailSlide({ slide }) {
         )}
       </div>
       <div className="slide-visual">
-        {slide.flow ? <FlowDiagram flow={slide.flow} /> : slide.table ? <BusinessTable table={slide.table} /> : slide.evidence ? <EvidencePanel evidence={slide.evidence} /> : slide.images ? (
+        {slide.gallery ? <ScreenshotGallery images={slide.gallery} /> : slide.flow ? <FlowDiagram flow={slide.flow} /> : slide.table ? <BusinessTable table={slide.table} /> : slide.evidence ? <EvidencePanel evidence={slide.evidence} /> : slide.images ? (
           <div className={`screenshot-comparison${slide.balancedImages ? ' screenshot-comparison--balanced' : ''}`}>
             {slide.images.map((image) => (
               <figure key={image.src}>
@@ -99,7 +100,7 @@ export function DetailSlide({ slide }) {
           </div>
         ) : <ScreenshotFrame image={slide.image} />}
         <span className="visual-caption"><i /> {slide.caption ?? 'Evidência verificável da entrega'}</span>
-        {!slide.evidence && !slide.flow && !slide.table && <span className="screenshot-hint">Toque ou clique na captura para ampliar</span>}
+        {!slide.evidence && !slide.flow && !slide.table && <span className="screenshot-hint">{slide.gallery ? 'Clique no print para ampliar neste slide' : 'Toque ou clique na captura para ampliar'}</span>}
         {slide.source && <a className="evidence-source" href={slide.source.href} target="_blank" rel="noreferrer">{slide.source.label} <ExternalLink size={14} /></a>}
       </div>
     </article>
